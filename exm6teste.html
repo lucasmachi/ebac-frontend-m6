@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adivinhe o número</title>
+    <link rel="stylesheet" href="exm6teste.css">
+</head>
+<body>
+    <header>
+        <h1>Adivinhe o número!</h1>
+        <div class="instrucoes-box">
+            <h3>Instruções</h3>
+            <p>Insira no campo abaixo o seu palpite. O programa gera um número aleatório entre 1 e 100 cada vez que a página é carregada. Seu objetivo é acertar o número em até 10 palpites. O programa dirá se o número secreto é maior ou menor que o palpite, use essas dicas como guia!</p>
+            <p>⚠️ Atenção: se você chegar a 10 tentativas e não adivinhar o número, você perde</p>
+        </div>
+    </header>
+    <main>
+        <input type="number" id="palpite" placeholder="Digite seu palpite">
+        <button type="button" onclick="chutarPalpite(); criarRipple(event, this)">Chutar</button>
+        <p id="tentativas"></p>
+        <p id="dica"></p>
+        <p id="resultado"></p>
+    </main>
+    <script src="exm6teste.js"></script>
+    <script>
+        function criarRipple(e, btn) {
+            const ripple = document.createElement('span');
+            ripple.classList.add('ripple');
+            const size = Math.max(btn.offsetWidth, btn.offsetHeight);
+            const rect = btn.getBoundingClientRect();
+            ripple.style.cssText = `width:${size}px;height:${size}px;left:${e.clientX-rect.left-size/2}px;top:${e.clientY-rect.top-size/2}px`;
+            btn.appendChild(ripple);
+            setTimeout(() => ripple.remove(), 600);
+        }
+    </script>
+</body>
+</html>
